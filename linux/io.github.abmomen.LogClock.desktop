@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=LogClock
+Comment=A tiny stopwatch for logging work time
+Exec=logclock
+Icon=io.github.abmomen.LogClock
+Terminal=false
+Categories=Utility;Clock;
+Keywords=timer;stopwatch;timesheet;jira;
+StartupWMClass=io.github.abmomen.LogClock
