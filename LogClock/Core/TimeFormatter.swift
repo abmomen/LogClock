@@ -32,6 +32,20 @@ enum TimeFormatter {
         )
     }
 
+    // MARK: - Panel Display
+
+    /// Always includes hours, so the digits keep their places.
+    static func fullClock(_ interval: TimeInterval) -> String {
+        let totalSeconds = max(0, Int(interval))
+
+        return String(
+            format: "%02d:%02d:%02d",
+            totalSeconds / 3600,
+            (totalSeconds % 3600) / 60,
+            totalSeconds % 60
+        )
+    }
+
     // MARK: - Jira
 
     static func jira(_ interval: TimeInterval) -> String {

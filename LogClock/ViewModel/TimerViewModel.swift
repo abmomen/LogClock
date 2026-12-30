@@ -28,7 +28,7 @@ final class TimerViewModel: ObservableObject {
     /// Read fresh from UserDefaults each time a lock/unlock event fires,
     /// so the setting takes effect immediately without needing a binding.
     private var autoPauseOnLock: Bool {
-        UserDefaults.standard.object(forKey: "autoPauseOnLock") as? Bool ?? true
+        UserDefaults.standard.bool(forKey: "autoPauseOnLock")
     }
 
     // MARK: - Private State
@@ -66,8 +66,31 @@ final class TimerViewModel: ObservableObject {
         TimeFormatter.clock(elapsed)
     }
 
+    var panelTime: String {
+        TimeFormatter.fullClock(elapsed)
+    }
+
+    var statusText: String {
+        switch state {
+        case .stopped: "Ready"
+        case .running: "Running"
+        case .paused: "Paused"
+        }
+    }
+
     var menuBarTime: String {
         TimeFormatter.jira(elapsed)
+    }
+
+    /// What gets copied. Reads the format fresh, like `autoPauseOnLock`.
+    var copyText: String {
+        let time = TimeFormatter.jira(elapsed)
+        let defaults = UserDefaults.standard
+
+        guard defaults.bool(forKey: CopyFormat.isOnSettingsKey) else {
+            return time
+        }
+        return CopyFormat.apply(defaults.string(forKey: CopyFormat.settingsKey) ?? "", to: time)
     }
 
     // MARK: - Actions
@@ -89,9 +112,7 @@ final class TimerViewModel: ObservableObject {
             return
         }
 
-        let formattedTime = TimeFormatter.jira(elapsed)
-
-        clipboardService.copy(formattedTime)
+        clipboardService.copy(copyText)
 
         if reset {
             timerService.reset()
@@ -126,16 +147,13 @@ final class TimerViewModel: ObservableObject {
     }
 
     private func handleScreenLocked() {
-        guard autoPauseOnLock else {
+        // A repeated lock event finds the timer already paused; keep the
+        // earlier decision to resume.
+        guard autoPauseOnLock, isRunning else {
             return
         }
 
-        wasRunningBeforeLock = isRunning
-
-        guard wasRunningBeforeLock else {
-            return
-        }
-
+        wasRunningBeforeLock = true
         timerService.pause()
     }
 
