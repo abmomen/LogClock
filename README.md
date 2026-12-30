@@ -5,17 +5,21 @@ let it run in the background, and copy the elapsed time to your clipboard
 in a ready-to-paste format (e.g. `1h 30m`) whenever you need it, for logging
 work in Jira, timesheets, or anywhere else.
 
-A native macOS menu bar app, built with SwiftUI.
+A native macOS menu bar app, built with SwiftUI. There are also
+[Windows](windows/README.md) and [Linux](linux/README.md) versions; the rest of this page
+is about the Mac app.
 
 ## Features
 
-- **Start / pause** a single running timer, with a big monospaced clock
-  display
+- **Start / pause** a single running timer, shown on a desk-timer style LCD
 - **Copy time** — copies the elapsed time to your clipboard in a compact
-  format, with a brief checkmark confirmation
-- **Reset on copy** — optional setting to zero the timer out automatically
+  format; the display shows what will be copied and confirms it
+- **Copy format** — optional text around the copied time, for example
+  `#time {time} #comment` for Jira smart commits
+- **Reset** — stops the timer and goes back to zero
+- **Restart after copying** — optional setting to zero the timer out automatically
   right after copying, so you're ready for the next task
-- **Pause on locked** — optional setting to auto-pause the timer when your
+- **Pause when locked** — optional setting to auto-pause the timer when your
   screen locks, and resume it when you're back
 - **Quit** — quick way to exit from the menu bar
 - Small, unobtrusive window designed to sit out of the way while you work
@@ -24,10 +28,11 @@ A native macOS menu bar app, built with SwiftUI.
 
 | Setting | Default | What it does |
 |---|---|---|
-| Reset on copy | On | Resets the timer to 0 right after copying the elapsed time |
-| Pause on locked | On | Auto-pauses the timer when the screen locks, resumes on unlock |
+| Restart after copying | Off | Resets the timer to 0 right after copying the elapsed time |
+| Copy format | Off | Shows a field for your own text around the copied time: `#time {time} #comment` copies `#time 4h #comment`. Switched off, only the time is copied and your text is kept |
+| Pause when locked | Off | Auto-pauses the timer when the screen locks, resumes on unlock |
 
-Both settings persist between launches.
+Settings persist between launches.
 
 ## Installation
 
